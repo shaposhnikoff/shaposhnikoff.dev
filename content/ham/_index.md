@@ -6,7 +6,7 @@ date: 2026-01-01
 
 I'm an amateur radio operator. The hobby is the cleanest counterweight to
 day-job cloud work I've found: a long, narrow band of physics that doesn't
-care about Kubernetes. Most of my time is on **20m and 40m SSB**, with
+care about YAML. Most of my time is on **20m and 40m SSB**, with
 **FT8** and **CW** when conditions are bad. {{< signal label="20m · SSB · 14.205 MHz" >}}
 
 ## Station

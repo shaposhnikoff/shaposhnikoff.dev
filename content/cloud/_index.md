@@ -15,7 +15,7 @@ whatever still has an OS to configure. Multi-account on AWS, multi-subscription
 on Azure. If a change didn't go through a plan and a review, I assume it will
 drift - and it usually does.
 
-**Delivery.** GitHub Actions, GitLab CI, Jenkins, Tekton, Argo CD - I've
+**Delivery.** GitHub Actions, GitLab CI, Jenkins - I've
 maintained all of them, and the pipelines I like best are the boring ones.
 Shared workflows, pinned versions, a build check on every PR. Some of that lives
 in [my-shared-pipeline](/projects/my-shared-pipeline/).

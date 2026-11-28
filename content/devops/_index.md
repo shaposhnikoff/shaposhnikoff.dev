@@ -1,6 +1,6 @@
 ---
 title: "DevOps"
-description: "Pipelines, GitOps, Kubernetes, observability — what I actually run."
+description: "Pipelines, GitOps, observability — what I actually run."
 date: 2026-01-01
 ---
 
@@ -52,7 +52,6 @@ I support systems running on modern cloud and container-based platforms, with at
 This can include:
 
 - Containerized application deployment
-- Kubernetes-based workloads
 - Service configuration and runtime management
 - Autoscaling and resource optimization
 - Deployment strategies such as rolling updates, blue-green deployments, and canary releases
