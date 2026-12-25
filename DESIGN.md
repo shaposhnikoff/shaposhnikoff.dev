@@ -48,6 +48,7 @@ Columns come from dividing by two. Mobile first: write the narrow layout, then a
 - Media queries use only `672px` and `1056px`, in range syntax: `(width >= 672px)`, `(width < 672px)`.
   Carbon's 1312 and 1584 exist for wider layouts, but the page container stops at 1056.
 - The container is `--w-wide` (1056) and centered. Page-level blocks use `.wrap`.
+- `--page-bleed` (lg only) is the distance from the content edge to the window edge, for a photo that leaves the container.
 - Reading text never exceeds `--w-prose` (42rem).
 - An odd last project tile spans its row, so the grid never shows an empty cell.
 - Grid tracks that hold text are `minmax(0, 1fr)`, so long words cannot widen the page.
@@ -110,6 +111,7 @@ without Plex get their system font, so check that layouts do not depend on Plex 
 | `--size-touch` | 48 | menu items and buttons below lg |
 | `--size-header` | 48 | sticky header |
 | `--size-tile` | 256 | minimum height of a home tile from md |
+| `--size-photo` | 75vw, at most 384 | height of the home hero photo below lg |
 | `--radius-sm` | 2 | inline code, keycaps, focus ring |
 | `--radius` | 4 | every box and control, except tiles and color blocks, which are square |
 | `--radius-full` | pill | status pills, dots |
@@ -135,6 +137,11 @@ color blocks. `--block*` is the dark surface and `--amber*` with `--on-amber` th
 same in light and dark themes. The amber block and the
 primary button belong to the home page. Articles and project write-ups stay productive, with no color blocks
 or light type, because they are for long reading.
+
+**Hero photo.** Only the home hero has a photo. Below lg it sits above the text and fades into the block.
+From lg it lies behind the text and ends at the amber panel, so the panel never covers it. Text over a photo
+always gets a scrim: `--scrim-soft` under large type, `--scrim-strong` under body text. The opacities hold
+the contrast minimum even over white, because the screenshot audit does not measure contrast against images.
 
 ## 7. What is not allowed
 

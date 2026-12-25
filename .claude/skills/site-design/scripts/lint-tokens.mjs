@@ -19,7 +19,7 @@ const BREAKPOINTS = new Set(["672px", "1056px", "1312px", "1584px"]);
 
 /** Token families: which properties they govern and which token names may be used there. */
 const RULES = [
-  { name: "spacing", props: /^(margin|padding)(-|$)|^(row-|column-)?gap$|^(top|right|bottom|left|inset)(-|$)|^outline-offset$|^text-underline-offset$/, tokens: /^--(s-\d|page-inset|size-header)$/ },
+  { name: "spacing", props: /^(margin|padding)(-|$)|^(row-|column-)?gap$|^(top|right|bottom|left|inset)(-|$)|^outline-offset$|^text-underline-offset$/, tokens: /^--(s-\d|page-inset|page-bleed|size-header)$/ },
   { name: "font-size", props: /^font-size$/, tokens: /^--(fs-[\w-]+|font-scale)$/ },
   { name: "font-weight", props: /^font-weight$/, tokens: /^--fw-[\w-]+$/ },
   { name: "line-height", props: /^line-height$/, tokens: /^--lh-[\w-]+$/ },
