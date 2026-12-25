@@ -155,11 +155,11 @@ function audit() {
     const ref = edge(wraps[0]);
     for (const w of wraps) if (Math.abs(edge(w) - ref) > 1) add("key-line", `${name(w)} starts at ${edge(w)}px, header at ${ref}px`);
   }
-  const head = document.querySelector(".article-head");
-  const body = document.querySelector(".single-body, .article-head ~ .prose");
+  const head = document.querySelector(".article__body .prose");
+  const body = document.querySelector(".article-foot");
   if (head && body) {
     const d = head.getBoundingClientRect().left - body.getBoundingClientRect().left;
-    if (Math.abs(d) > 1) add("key-line", `article title and body are ${Math.round(d)}px apart`);
+    if (Math.abs(d) > 1) add("key-line", `article body and footer are ${Math.round(d)}px apart`);
   }
 
   // 4. Touch targets: standalone controls, not links inside running text.

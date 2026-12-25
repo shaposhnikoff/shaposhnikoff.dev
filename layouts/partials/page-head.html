@@ -1,0 +1,10 @@
+<header class="section-head">
+  <div class="wrap section-head__inner">
+    <div class="section-head__text">
+      <div class="section-head__crumb">~/{{ .Section | default "home" }}</div>
+      <h1>{{ .Title }}</h1>
+      {{ with .Description }}<p class="section-head__lede">{{ . }}</p>{{ end }}
+    </div>
+    <div class="section-head__photo">{{ partial "page-photo.html" "(width >= 1056px) 331px, 100vw" }}</div>
+  </div>
+</header>
