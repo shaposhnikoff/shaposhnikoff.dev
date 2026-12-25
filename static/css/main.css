@@ -648,6 +648,9 @@ main:has(.areas) + .site-footer { margin-top: 0; }
 /* 8. Section + list pages ------------------------------------------------- */
 
 .section-head {
+  position: relative;
+  isolation: isolate;
+  overflow: clip;
   margin-bottom: var(--s-7);
   padding-block: var(--s-7);
   background: var(--block);
@@ -661,7 +664,19 @@ main:has(.areas) + .site-footer { margin-top: 0; }
 }
 .section-head h1 { font-size: var(--fs-section); font-weight: var(--fw-light); }
 .section-head__lede { max-width: var(--w-prose); margin-top: var(--s-3); color: var(--block-fg-soft); }
-@media (width >= 1056px) { .section-head { padding-block: var(--s-8); } }
+/* Below lg the photo lies behind the text under a scrim. From lg it stands in
+   the right third, full height, and fades into the block. */
+.section-head__photo { position: absolute; inset: 0; z-index: -1; }
+.section-head__photo img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 25%; }
+.section-head__photo::after { content: ""; position: absolute; inset: 0; background: var(--scrim-strong); }
+@media (width >= 1056px) {
+  .section-head { padding-block: 0; }
+  .section-head__inner { display: grid; grid-template-columns: minmax(0, 2fr) minmax(0, 1fr); gap: var(--s-6); }
+  .section-head__text { padding-block: var(--s-8); }
+  .section-head__photo { position: relative; }
+  .section-head__photo img { position: absolute; }
+  .section-head__photo::after { background: linear-gradient(to right, var(--block), transparent 50%); }
+}
 
 /* Two-column layout for topic sections (cv, cloud, devops, ham) */
 .cols {
@@ -938,35 +953,23 @@ main:has(.areas) + .site-footer { margin-top: 0; }
   text-align: center;
 }
 
-/* Article header */
-.article-head {
-  padding-block: var(--s-7) var(--s-5);
-  border-bottom: 1px solid var(--rule);
-  margin-bottom: var(--s-6);
-  max-width: var(--w-prose);
-  margin-inline: auto;
-}
-.article-head__meta {
-  display: flex; gap: var(--s-1) var(--s-4); flex-wrap: wrap; align-items: center;
+/* Article: details in the first quarter, text in the other three */
+.article { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--s-6); }
+.article__side {
+  display: flex; flex-wrap: wrap; align-items: center; align-content: flex-start; gap: var(--s-2) var(--s-4);
   font-family: var(--font-mono); font-size: var(--fs-caption);
   color: var(--fg-muted);
-  margin-bottom: var(--s-3);
 }
-.article-head__lede {
-  color: var(--fg-soft);
-  font-size: var(--fs-lead);
-  margin-top: var(--s-3);
-  max-width: var(--w-prose);
+.article__body { max-width: var(--w-prose); }
+@media (width >= 1056px) {
+  .article { grid-template-columns: minmax(0, 1fr) minmax(0, 3fr); gap: 0; }
+  .article__side { flex-direction: column; align-items: flex-start; }
 }
-
-.article-head__tags { margin-top: var(--s-3); }
 
 /* Article footer (tags + edit link) */
 .article-foot {
   margin-top: var(--s-7);
-  margin-inline: auto;
   padding-top: var(--s-4);
-  max-width: var(--w-prose);
   border-top: 1px solid var(--rule);
   display: flex; justify-content: space-between; flex-wrap: wrap; gap: var(--s-3);
   font-family: var(--font-mono); font-size: var(--fs-caption);
@@ -1004,10 +1007,6 @@ main:has(.areas) + .site-footer { margin-top: 0; }
   border-left-color: var(--accent);
 }
 
-.single-body {
-  max-width: var(--w-prose);
-  margin-inline: auto;
-}
 
 /* 10. Status pill --------------------------------------------------------- */
 
@@ -1304,7 +1303,8 @@ kbd {
   }
   .site-header,
   .site-footer,
-  .article-head__meta,
+  .article__side,
+  .section-head__photo,
   .article-foot,
   .theme-toggle,
   .nav-burger,
@@ -1321,15 +1321,9 @@ kbd {
   .section-head { padding-block: 0; margin-bottom: 14px; }
   .section-head__crumb { display: none; }
   .section-head h1 { font-size: 24px; }
-  .article-head {
-    padding-block: 0 10px;
-    margin-bottom: 14px;
-  }
-  .article-head h1 { font-size: 24px; }
-  .article-head__lede {
-    margin-top: 4px;
-    font-size: 12px;
-  }
+  .section-head__inner, .article { display: block; }
+  .section-head__text { padding-block: 0; }
+  .article__body { max-width: none; }
   .prose {
     font-size: 11px;
     line-height: 1.42;

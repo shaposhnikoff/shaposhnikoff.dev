@@ -1,11 +1,5 @@
 {{ define "main" }}
-<header class="section-head">
-  <div class="wrap">
-    <div class="section-head__crumb">~/{{ .Section | default "home" }}</div>
-    <h1>{{ .Title }}</h1>
-    {{ with .Description }}<p class="section-head__lede">{{ . }}</p>{{ end }}
-  </div>
-</header>
+{{ partial "page-head.html" . }}
 
 <div class="wrap">
   {{ with .Content }}<div class="prose flow list-intro">{{ . }}</div>{{ end }}

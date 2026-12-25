@@ -4,7 +4,7 @@
 <section class="hero">
   <div class="wrap hero__inner">
     <div class="hero__main">
-      <div class="hero__photo"><img src="{{ "images/hero-1024.webp" | relURL }}" srcset="{{ "images/hero-640.webp" | relURL }} 640w, {{ "images/hero-1024.webp" | relURL }} 1024w" sizes="100vw" width="1024" height="768" alt="" fetchpriority="high"></div>
+      <div class="hero__photo">{{ partial "page-photo.html" "100vw" }}</div>
       <h1>{{ .Site.Params.profile.name }}</h1>
       <p class="hero__lede">{{ .Site.Params.profile.summary }}</p>
       <div class="hero__actions">

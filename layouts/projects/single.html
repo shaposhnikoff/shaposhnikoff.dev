@@ -1,19 +1,17 @@
 {{ define "main" }}
-<article class="wrap">
-  <header class="article-head">
-    <div class="article-head__meta">
+<article>
+  {{ partial "page-head.html" . }}
+  <div class="wrap article">
+    <div class="article__side">
       <span>{{ .Date.Format "2006" }}</span>
       {{ with .Params.status }}<span class="pill" data-status="{{ . }}">{{ . }}</span>{{ end }}
       {{ with .Params.repo }}<a href="{{ . }}">repo ↗</a>{{ end }}
       {{ with .Params.url }}<a href="{{ . }}">live ↗</a>{{ end }}
+      {{ range .Params.stack }}<span>{{ . }}</span>{{ end }}
     </div>
-    <h1>{{ .Title }}</h1>
-    {{ with .Description }}<p class="article-head__lede">{{ . }}</p>{{ end }}
-    {{ with .Params.stack }}<div class="entry__tags article-head__tags">{{ range . }}<span>{{ . }}</span>{{ end }}</div>{{ end }}
-  </header>
-
-  <div class="single-body">
-    <div class="prose">{{ .Content }}</div>
+    <div class="article__body">
+      <div class="prose">{{ .Content }}</div>
+    </div>
   </div>
 </article>
 {{ end }}
