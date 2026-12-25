@@ -76,6 +76,8 @@
   --size-header:  48px;
   --size-tile:    16rem;   /* minimum height of a home tile */
 
+  --size-photo:   min(75vw, 24rem);  /* hero photo above the text, below lg */
+
   /* Layout widths */
   --page-inset: var(--s-4);  /* 16, then 32 from md */
   --w-wide:   1056px;      /* page container, Carbon lg */
@@ -113,6 +115,10 @@
   --block-rule:    oklch(0.38 0.012 250);
   --block-fg:      oklch(0.97 0.004 85);
   --block-fg-soft: oklch(0.80 0.008 85);
+  /* Scrims over a photo. Even on a white pixel, soft keeps large text at 3:1
+     and strong keeps body text at 4.5:1 */
+  --scrim-soft:    oklch(0.205 0.012 250 / 0.5);
+  --scrim-strong:  oklch(0.205 0.012 250 / 0.8);
   --amber:         oklch(0.78 0.14 65);
   --amber-hover:   oklch(0.84 0.13 70);
   --on-amber:      oklch(0.20 0.02 55);
@@ -131,7 +137,9 @@
   :root { --page-inset: var(--s-6); --fs-h1: 2rem; --fs-section: 2.25rem; --fs-hero: min(4.75rem, 11vw); }
 }
 @media (width >= 1056px) {
-  :root { --fs-h1: 2.25rem; --fs-section: 2.625rem; --fs-hero: min(5.75rem, 92px); }
+  :root { --fs-h1: 2.25rem; --fs-section: 2.625rem; --fs-hero: min(5.75rem, 92px);
+    /* From the content edge to the window edge */
+    --page-bleed: calc((100vw - var(--w-wide)) / 2 + var(--page-inset)); }
 }
 
 /* Dark theme */
@@ -440,9 +448,24 @@ main { flex: 1 0 auto; }
 /* 7. Home ---------------------------------------------------------------- */
 
 /* Expressive Carbon: large light type, square color blocks, 1px gutters. */
-.hero { background: var(--block); color: var(--block-fg); }
+.hero { isolation: isolate; overflow: clip; background: var(--block); color: var(--block-fg); }
 .hero__inner { display: grid; grid-template-columns: minmax(0, 1fr); }
-.hero__main { padding-block: var(--s-8) var(--s-7); }
+.hero__main { position: relative; padding-bottom: var(--s-7); }
+/* Below lg the photo sits above the text and fades into the block. From lg it
+   fills the space from the window edge to the panel, behind the text. */
+.hero__photo {
+  position: relative;
+  z-index: -1;
+  height: var(--size-photo);
+  margin: 0 calc(-1 * var(--page-inset)) var(--s-4);
+}
+.hero__photo img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 25%; }
+.hero__photo::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(transparent 50%, var(--block));
+}
 .hero h1 {
   font-size: var(--fs-hero);
   font-weight: var(--fw-light);
@@ -503,7 +526,13 @@ main { flex: 1 0 auto; }
 @media (width >= 1056px) {
   .hero__inner { grid-template-columns: minmax(0, 3fr) minmax(0, 1fr); }
   .hero__main { padding-block: var(--s-9); }
+  .hero__photo { position: absolute; inset: 0 0 0 calc(-1 * var(--page-bleed)); height: auto; margin: 0; }
+  .hero__photo::after {
+    background: linear-gradient(var(--scrim-soft), var(--scrim-strong) calc(var(--s-9) + var(--fs-hero)));
+  }
   .hero__panel { margin-inline: 0; padding: var(--s-5); }
+  /* One step down, so the callsign fits the quarter at the largest text setting */
+  .hero__callsign { font-size: var(--fs-h1); }
   /* The panel is one quarter wide: stack terms so the email stays whole */
   .hero__meta { grid-template-columns: minmax(0, 1fr); gap: 0; }
   .hero__meta dd + dt { margin-top: var(--s-2); }
@@ -1287,6 +1316,8 @@ kbd {
     padding-inline: 0;
   }
   .list-intro, .section-head__lede { max-width: none; }
+  .hero__photo { display: none; }
+  .hero__main { padding-block: 0; }
   .section-head { padding-block: 0; margin-bottom: 14px; }
   .section-head__crumb { display: none; }
   .section-head h1 { font-size: 24px; }
