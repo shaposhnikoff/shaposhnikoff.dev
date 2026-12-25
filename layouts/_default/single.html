@@ -16,7 +16,7 @@
   </div>
 
   <footer class="article-foot">
-    <div>{{ with .Params.tags }}{{ range . }}<span style="margin-right:.5em">#{{ . }}</span>{{ end }}{{ end }}</div>
+    <div class="article-foot__tags">{{ with .Params.tags }}{{ range . }}<span>#{{ . }}</span>{{ end }}{{ end }}</div>
     <div><a href="mailto:{{ .Site.Params.email }}?subject=Re: {{ .Title }}">reply by email →</a></div>
   </footer>
 </article>

@@ -61,6 +61,16 @@ hugo new notes/loadbalancers.md   # technical note (sidebar TOC, no date promine
 {{</* kbd */>}}⌘K{{</* /kbd */>}}                          → keycap
 ```
 
+## Design
+
+[DESIGN.md](DESIGN.md) holds the layout rules and design tokens (based on IBM
+Carbon). Two checks need Node 22+, and the second also needs Chrome:
+
+```sh
+node .claude/skills/site-design/scripts/lint-tokens.mjs    # no values outside the tokens
+node .claude/skills/site-design/scripts/visual-check.mjs   # screenshots + layout audit
+```
+
 ## Deploying
 
 `.github/workflows/deploy.yml` builds the site with Hugo extended (version

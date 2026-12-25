@@ -9,9 +9,11 @@
     </div>
     <h1>{{ .Title }}</h1>
     {{ with .Description }}<p class="article-head__lede">{{ . }}</p>{{ end }}
-    {{ with .Params.stack }}<div class="entry__tags" style="margin-top:var(--s-3)">{{ range . }}<span>{{ . }}</span>{{ end }}</div>{{ end }}
+    {{ with .Params.stack }}<div class="entry__tags article-head__tags">{{ range . }}<span>{{ . }}</span>{{ end }}</div>{{ end }}
   </header>
 
-  <div class="prose" style="max-width: var(--w-prose); margin-inline: auto">{{ .Content }}</div>
+  <div class="single-body">
+    <div class="prose">{{ .Content }}</div>
+  </div>
 </article>
 {{ end }}

@@ -1,28 +1,26 @@
 {{ define "main" }}
-<header class="wrap section-head">
-  <div class="section-head__crumb">~/projects</div>
-  <h1>{{ .Title }}</h1>
-  {{ with .Description }}<p class="section-head__lede">{{ . }}</p>{{ end }}
+<header class="section-head">
+  <div class="wrap">
+    <div class="section-head__crumb">~/projects</div>
+    <h1>{{ .Title }}</h1>
+    {{ with .Description }}<p class="section-head__lede">{{ . }}</p>{{ end }}
+  </div>
 </header>
 
 <div class="wrap">
-  {{ with .Content }}<div class="prose flow" style="max-width: var(--w-prose); margin-bottom: var(--s-6)">{{ . }}</div>{{ end }}
+  {{ with .Content }}<div class="prose flow list-intro">{{ . }}</div>{{ end }}
 
-  <div class="cards">
+  <div class="tiles">
     {{ range .Pages.ByDate.Reverse }}
-      <a class="card" href="{{ .RelPermalink }}">
-        <span class="card__corner" aria-hidden="true"></span>
-        <div class="card__head">
-          <span>{{ .Date.Format "2006" }}</span>
-          {{ with .Params.status }}<span class="pill" data-status="{{ . }}">{{ . }}</span>{{ end }}
-        </div>
-        <div class="card__title">{{ .Title }}</div>
-        <div class="card__sum">{{ .Summary | plainify | truncate 160 }}</div>
-        <div class="card__foot">
-          <span>{{ with .Params.stack }}{{ delimit . " · " }}{{ end }}</span>
-          <span>read →</span>
-        </div>
-      </a>
+    <a class="tile" href="{{ .RelPermalink }}">
+      <div class="tile__head">
+        <span>{{ .Date.Format "2006" }}</span>
+        {{ with .Params.status }}<span class="pill" data-status="{{ . }}">{{ . }}</span>{{ end }}
+      </div>
+      <h2 class="tile__title">{{ .Title }}</h2>
+      <p class="tile__sum">{{ .Summary | plainify | truncate 160 }}</p>
+      <div class="tile__foot"><span>{{ with .Params.stack }}{{ delimit . " · " }}{{ end }}</span><span aria-hidden="true">→</span></div>
+    </a>
     {{ end }}
   </div>
 </div>

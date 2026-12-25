@@ -5,7 +5,7 @@ date: 2026-01-01
 ---
 
 
-# DevOps Competencies
+## DevOps Competencies
 
 I help teams build reliable, automated, and scalable software delivery systems. My DevOps work focuses on reducing friction between development and operations, improving release quality, and creating engineering environments where teams can ship faster without sacrificing stability, security, or maintainability.
 
