@@ -5,7 +5,7 @@ date: 2026-05-10
 ---
 
 
-# Maksym Shaposhnikov
+## Maksym Shaposhnikov
 Senior DevOps / Platform & Data Engineer (AWS, Azure) • Automation • Cost Optimization • Observability • CI/CD
 
 Kyiv, Ukraine • English: Upper-Intermediate (B2+) • Email: available upon request  
